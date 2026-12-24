@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#f6f1e9">
+<title>软乎乎研究所 · 在线电子捏捏</title>
+<style>
+:root{--ink:#34463d;--muted:#839087;--cream:#f6f1e9;--paper:#fffdf8;--green:#8fae91;--pink:#efb8b2;--yellow:#f2d58a;--shadow:0 14px 38px rgba(71,78,64,.12)}
+*{box-sizing:border-box} body{margin:0;background:var(--cream);color:var(--ink);font-family:ui-rounded,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh}
+button{font:inherit;border:0;cursor:pointer;color:inherit} .app{max-width:1120px;margin:auto;padding:22px 24px 38px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:17px;background:#dce8d9;display:grid;place-items:center;font-size:27px;box-shadow:inset 0 -4px 0 #c6d7c3}
+.brand h1{font-size:20px;letter-spacing:1px;margin:0}.brand p{margin:3px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+.top-actions{display:flex;gap:8px}.pill{background:var(--paper);padding:10px 14px;border-radius:999px;box-shadow:0 3px 12px #46503b0d;font-size:13px}.pill.active{background:#dce8d9}
+.hero{background:var(--paper);border-radius:26px;padding:18px 22px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;gap:15px;box-shadow:var(--shadow);overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;background:#f8e8d5;right:8%;top:-100px;opacity:.65}
+.hero h2{margin:0 0 5px;font-size:clamp(19px,3vw,27px)}.hero p{margin:0;color:var(--muted);font-size:13px}.hero .tip{font-size:28px;z-index:1}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:18px;align-items:stretch}
+.panel{background:var(--paper);border-radius:25px;box-shadow:var(--shadow);padding:17px}
+.panel-title{font-size:13px;color:var(--muted);letter-spacing:2px;margin:1px 0 13px}
+.categories{display:grid;gap:8px}.category{width:100%;display:flex;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:transparent;text-align:left;color:#66746b;transition:.2s}.category .emoji{font-size:20px;width:26px;text-align:center}.category small{margin-left:auto;color:#a5ada5}.category.active{background:#e8efe5;color:#344d3c;font-weight:700}
+.item-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:19px}.item{padding:10px 6px;border:1px solid #f0eee7;border-radius:15px;background:#fffdfa;display:grid;place-items:center;gap:5px;font-size:12px;color:#78847b;transition:.2s}.item .mini{font-size:26px}.item.active{border:2px solid #a9c2a5;background:#f2f7ef;color:#435d48}
+.stage-panel{min-height:520px;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(circle at 50% 40%,#fffdf9 0,#fffdf8 42%,#f4f0e7 100%)}
+.stage-head{display:flex;align-items:center;justify-content:space-between}.stage-head strong{font-size:14px}.stage-head span{font-size:12px;color:var(--muted)}
+.playground{flex:1;min-height:340px;display:grid;place-items:center;position:relative;touch-action:pan-y}
+.soft-shadow{position:absolute;width:min(48%,260px);height:25px;border-radius:50%;background:#6b77631c;filter:blur(8px);bottom:18%}
+.squishy-wrap{position:relative;display:grid;place-items:center;transform:translateY(-5px)}
+.squishy{width:230px;height:230px;display:grid;place-items:center;position:relative;cursor:grab;user-select:none;touch-action:none;transform:scale(1);transition:transform .22s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 18px 14px #67715a22)}
+.squishy:active{cursor:grabbing}.squishy .face{font-size:100px;line-height:1;filter:drop-shadow(0 5px 2px #0000000b);pointer-events:none}
+.squishy .shine{position:absolute;top:16%;left:21%;width:30px;height:13px;border-radius:50%;background:#ffffff9c;transform:rotate(-35deg);pointer-events:none}
+.squishy .label{position:absolute;bottom:-27px;font-size:12px;color:#879187;letter-spacing:2px;white-space:nowrap}
+.squishy.squeezed{transform:scaleX(1.17) scaleY(.78) rotate(-3deg)!important}
+.squishy.wobble{animation:wobble .55s ease}.squishy.pop{animation:pop .32s ease}
+@keyframes wobble{0%,100%{rotate:0deg}25%{rotate:-8deg}55%{rotate:7deg}80%{rotate:-3deg}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.17,.84)}100%{transform:scale(1)}}
+.hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;color:#a0a99e;font-size:12px}
+.bubble{position:absolute;pointer-events:none;animation:float .8s ease-out forwards;font-size:18px}
+@keyframes float{from{opacity:1;transform:translateY(0) scale(.7)}to{opacity:0;transform:translateY(-75px) scale(1.3)}}
+.controls{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding-top:10px}.action{border-radius:999px;padding:11px 17px;background:#edf1e9;font-size:13px;transition:.2s}.action.primary{background:#8eaa8b;color:white;box-shadow:0 5px 12px #8eaa8b45}.action:active{transform:scale(.96)}
+.footer-note{text-align:center;color:#a0a99e;font-size:11px;margin-top:16px}
+.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,20px);background:#35483c;color:#fff;padding:10px 17px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.app{padding:15px 13px 28px}header{margin-bottom:13px}.brand h1{font-size:17px}.top-actions .pill{padding:9px 11px}.hero{padding:15px 17px;border-radius:20px;margin-bottom:13px}.layout{grid-template-columns:1fr;gap:12px}.left-panel{padding:13px}.categories{display:flex;overflow-x:auto;padding-bottom:3px}.category{width:auto;flex:0 0 auto;padding:9px 12px}.category small{display:none}.item-grid{display:flex;overflow-x:auto;margin-top:12px;padding-bottom:3px}.item{min-width:74px}.stage-panel{min-height:470px;padding:15px}.playground{min-height:320px}.squishy{width:205px;height:205px}.squishy .face{font-size:88px}.soft-shadow{bottom:17%}.action{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">☁️</div><div><h1>软乎乎研究所</h1><p>SOFT MOOD STUDIO</p></div></div>
+ <div class="top-actions"><button class="pill" id="soundBtn">♫ 音效开</button><button class="pill" id="randomBtn">✦ 随机捏捏</button></div>
+</header>
+<section class="hero"><div><h2>把烦恼，轻轻捏扁吧。</h2><p>今天也要给自己一点软绵绵的时间。按住、拖动，尽情解压。</p></div><div class="tip">🌷</div></section>
+<main class="layout">
+ <aside class="panel left-panel">
+  <div class="panel-title">挑选你的快乐</div>
+  <div class="categories" id="categories"></div>
+  <div class="item-grid" id="items"></div>
+ </aside>
+ <section class="panel stage-panel">
+  <div class="stage-head"><strong id="currentName">云朵棉花糖</strong><span id="count">今日捏捏 0 次</span></div>
+  <div class="playground" id="playground">
+   <div class="soft-shadow"></div>
+   <div class="squishy-wrap"><div class="squishy" id="squishy" role="button" aria-label="按住捏捏"><span class="shine"></span><span class="face" id="face">☁️</span><span class="label">PRESS & SQUISH</span></div></div>
+   <div class="hint">按住捏一捏 · 松开会慢慢弹回来</div>
+  </div>
+  <div class="controls"><button class="action primary" id="squeezeBtn">🤏 捏一下</button><button class="action" id="tapBtn">👆 啵啵戳</button><button class="action" id="resetBtn">↻ 恢复原状</button></div>
+ </section>
+</main>
+<div class="footer-note">慢一点也没关系。每一次呼吸，都是重新开始。 ♡</div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const groups=[
+ {name:"软萌甜品",icon:"🍰",items:[["云朵棉花糖","☁️","#e7e9f5"],["草莓奶油蛋糕","🍰","#f5c8c5"],["奶油甜甜圈","🍩","#e9b8a7"],["蜜桃布丁","🍮","#f2d49b"],["草莓牛奶","🍓","#f3c4c4"]]},
+ {name:"水果乐园",icon:"🍑",items:[["软软桃子","🍑","#f3b7a2"],["蓝莓团子","🫐","#c4c8e8"],["柠檬啵啵","🍋","#f2df8e"],["小橘子","🍊","#f5bf82"]]},
+ {name:"奇妙星球",icon:"🌙",items:[["月亮抱枕","🌙","#d8d8ef"],["小幽灵","👻","#e4e9e6"],["绿色史莱姆","🟢","#b6d5a5"],["星星软糖","⭐","#f3dc91"]]},
+ {name:"日常小物",icon:"🧸",items:[["小熊面包","🧸","#c9a78b"],["爱心气球","💗","#efb3c1"],["小蘑菇","🍄","#dba6a0"],["幸运四叶草","🍀","#a9c99c"]]}
+];
+let activeGroup=0,activeItem=0,count=0,sound=true,pressing=false,audioCtx=null;
+const $=id=>document.getElementById(id), squishy=$("squishy"),face=$("face"),playground=$("playground");
+function renderGroups(){ $("categories").innerHTML=groups.map((g,i)=>`<button class="category ${i===activeGroup?'active':''}" data-g="${i}"><span class="emoji">${g.icon}</span>${g.name}<small>›</small></button>`).join("");document.querySelectorAll(".category").forEach(b=>b.onclick=()=>{activeGroup=+b.dataset.g;activeItem=0;render()})}
+function renderItems(){const arr=groups[activeGroup].items;$("items").innerHTML=arr.map((it,i)=>`<button class="item ${i===activeItem?'active':''}" data-i="${i}"><span class="mini">${it[1]}</span>${it[0]}</button>`).join("");document.querySelectorAll(".item").forEach(b=>b.onclick=()=>{activeItem=+b.dataset.i;render();squishy.classList.add("pop");setTimeout(()=>squishy.classList.remove("pop"),350)})}
+function render(){renderGroups();renderItems();const it=groups[activeGroup].items[activeItem];$("currentName").textContent=it[0];face.textContent=it[1];squishy.style.background=`radial-gradient(circle at 34% 25%, #ffffff 0%, ${it[2]} 23%, ${it[2]} 70%, color-mix(in srgb, ${it[2]}, #8a8a8a 15%) 100%)`;squishy.style.borderRadius=activeGroup===2&&activeItem===1?"42% 42% 48% 48%":"48% 52% 47% 53%";squishy.style.boxShadow=`inset -13px -15px 22px #00000012,inset 10px 10px 20px #ffffff99,0 15px 25px #59634a18`}
+function tone(freq=420,duration=.06){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*.62,audioCtx.currentTime+duration);g.gain.setValueAtTime(.045,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration)}catch(e){}}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1300)}
+function bubble(x,y,emoji){const el=document.createElement("span");el.className="bubble";el.textContent=emoji;el.style.left=x+"px";el.style.top=y+"px";playground.appendChild(el);setTimeout(()=>el.remove(),850)}
+function action(type){count++;$("count").textContent=`今日捏捏 ${count} 次`;const r=squishy.getBoundingClientRect(),p=playground.getBoundingClientRect();bubble(r.left-p.left+r.width*(.25+Math.random()*.5),r.top-p.top+r.height*.35,type==="tap"?"✨":["💗","✦","♡","🫧"][Math.floor(Math.random()*4)]);tone(type==="tap"?610:350,type==="tap"?.045:.09);squishy.classList.remove("wobble","pop");void squishy.offsetWidth;squishy.classList.add(type==="tap"?"pop":"wobble");setTimeout(()=>squishy.classList.remove("wobble","pop"),600)}
+function down(e){if(e.target.closest("button"))return;pressing=true;squishy.classList.add("squeezed");tone(260,.12);if(e.pointerId!==undefined&&squishy.setPointerCapture)try{squishy.setPointerCapture(e.pointerId)}catch(_){}}
+function up(){if(!pressing)return;pressing=false;squishy.classList.remove("squeezed");action("squeeze")}
+squishy.addEventListener("pointerdown",down);window.addEventListener("pointerup",up);squishy.addEventListener("pointercancel",up);
+$("squeezeBtn").onclick=()=>{squishy.classList.add("squeezed");action("squeeze");setTimeout(()=>squishy.classList.remove("squeezed"),220)};
+$("tapBtn").onclick=()=>action("tap");$("resetBtn").onclick=()=>{pressing=false;squishy.classList.remove("squeezed","wobble","pop");toast("已经软乎乎地恢复啦 ♡");tone(520,.08)};
+$("soundBtn").onclick=()=>{sound=!sound;$("soundBtn").textContent=sound?"♫ 音效开":"♫ 音效关";$("soundBtn").classList.toggle("active",sound);toast(sound?"声音回来啦":"已切换静音")};
+$("randomBtn").onclick=()=>{activeGroup=Math.floor(Math.random()*groups.length);activeItem=Math.floor(Math.random()*groups[activeGroup].items.length);render();action("tap");toast("今天的随机快乐已送达！")};
+render();
+</script>
+</body>
+</html>
